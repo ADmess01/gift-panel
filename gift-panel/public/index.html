@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>🎁 TikTok Gift Panel – Ann Beoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#1a1a26;
+  --card:#1e1e2e;
+  --border:#2a2a3e;
+  --pink:#ff2d78;
+  --purple:#9b5de5;
+  --cyan:#00f5d4;
+  --gold:#ffd60a;
+  --green:#06d6a0;
+  --red:#ef233c;
+  --text:#e8e8f0;
+  --muted:#6b6b8a;
+  --glow-pink:rgba(255,45,120,0.3);
+  --glow-purple:rgba(155,93,229,0.3);
+  --glow-cyan:rgba(0,245,212,0.3);
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── ANIMATED BG ─────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%,rgba(155,93,229,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%,rgba(255,45,120,0.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+.container{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:12px;}
+
+/* ── HEADER ──────────────── */
+.header{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:14px;
+  backdrop-filter:blur(12px);
+}
+.logo{
+  font-size:22px;font-weight:800;
+  background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  white-space:nowrap;
+}
+.connect-form{display:flex;gap:8px;align-items:center;flex:1;}
+.connect-form input{
+  flex:1;max-width:280px;
+  background:var(--bg3);color:var(--text);
+  border:1px solid var(--border);border-radius:9px;
+  padding:9px 14px;font-size:13px;font-family:'Inter',sans-serif;
+  transition:border-color .2s,box-shadow .2s;
+}
+.connect-form input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--glow-purple);}
+.connect-form input::placeholder{color:var(--muted);}
+
+.btn{
+  padding:9px 18px;border:none;border-radius:9px;
+  font-size:13px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:filter .2s,transform .15s;white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.15);}
+.btn:active{transform:scale(0.97);}
+.btn-connect{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;}
+.btn-disconnect{background:#2a1a2e;color:var(--red);border:1px solid var(--red);}
+.btn-disconnect:hover{background:var(--red);color:#fff;filter:none;}
+
+/* Status dot */
+.status-badge{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:20px;
+  font-size:11px;font-weight:600;
+  background:var(--bg3);border:1px solid var(--border);
+  white-space:nowrap;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;background:var(--muted);
+}
+.dot.online{background:var(--green);box-shadow:0 0 8px var(--green);}
+.dot.offline{background:var(--red);}
+
+.viewers-badge{
+  display:flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:20px;
+  font-size:11px;font-weight:600;color:var(--cyan);
+  background:rgba(0,245,212,0.06);border:1px solid rgba(0,245,212,0.2);
+}
+
+/* ── STATS BAR ───────────── */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+  margin-bottom:14px;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;display:flex;align-items:center;gap:12px;
+  position:relative;overflow:hidden;
+}
+.stat-card::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 60%,rgba(255,255,255,0.02));
+  pointer-events:none;
+}
+.stat-icon{font-size:28px;line-height:1;}
+.stat-info{}
+.stat-val{font-size:22px;font-weight:800;line-height:1;}
+.stat-label{font-size:11px;color:var(--muted);margin-top:2px;}
+.stat-card.pink .stat-val{color:var(--pink);}
+.stat-card.purple .stat-val{color:var(--purple);}
+.stat-card.gold .stat-val{color:var(--gold);}
+.stat-card.cyan .stat-val{color:var(--cyan);}
+
+/* ── MAIN GRID ───────────── */
+.main-grid{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:14px;
+  align-items:start;
+}
+
+/* ── GIFT FEED ───────────── */
+.feed-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+}
+.panel-head{
+  padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.panel-head h2{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.badge-count{
+  background:var(--pink);color:#fff;
+  border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700;
+}
+.btn-clear{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  border-radius:7px;padding:4px 10px;font-size:11px;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.btn-clear:hover{border-color:var(--red);color:var(--red);}
+
+.gift-feed{
+  height:520px;overflow-y:auto;
+  padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.gift-feed::-webkit-scrollbar{width:4px;}
+.gift-feed::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* Gift card */
+.gift-card{
+  display:flex;align-items:center;gap:12px;
+  background:var(--bg3);border:1px solid var(--border);border-radius:12px;
+  padding:10px 14px;
+  animation:slideIn .35s cubic-bezier(.34,1.56,.64,1);
+  transition:border-color .3s;
+  position:relative;overflow:hidden;
+}
+.gift-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent,var(--purple)),transparent);
+}
+.gift-card.streak{border-color:var(--gold);box-shadow:0 0 12px rgba(255,214,10,0.15);}
+.gift-card.streak::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.gift-card.big{border-color:var(--pink);box-shadow:0 0 16px rgba(255,45,120,0.2);}
+.gift-card.big::before{background:linear-gradient(90deg,transparent,var(--pink),transparent);}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(-20px) scale(0.96);}
+  to{opacity:1;transform:translateX(0) scale(1);}
+}
+
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#fff;
+  overflow:hidden;border:2px solid var(--border);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;}
+
+.gift-info{flex:1;min-width:0;}
+.gift-sender{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.gift-detail{font-size:12px;color:var(--muted);margin-top:2px;}
+.gift-detail strong{color:var(--text);}
+
+.gift-value{
+  text-align:right;flex-shrink:0;
+}
+.gift-diamonds{
+  font-size:15px;font-weight:800;color:var(--gold);
+  display:flex;align-items:center;gap:3px;justify-content:flex-end;
+}
+.gift-repeat{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.gift-emoji{font-size:28px;line-height:1;flex-shrink:0;}
+
+/* Empty state */
+.empty-state{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--muted);gap:12px;text-align:center;padding:40px;
+}
+.empty-state .big-icon{font-size:56px;opacity:.4;}
+.empty-state p{font-size:13px;line-height:1.6;}
+
+/* ── RIGHT COLUMN ─────────── */
+.right-col{display:flex;flex-direction:column;gap:14px;}
+
+/* Leaderboard */
+.lb-panel{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+}
+.lb-list{padding:10px;display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto;}
+.lb-list::-webkit-scrollbar{width:4px;}
+.lb-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.lb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px;border-radius:10px;
+  background:var(--bg3);border:1px solid var(--border);
+  transition:border-color .2s;animation:fadeUp .3s ease;
+}
+.lb-item:nth-child(1){border-color:rgba(255,214,10,0.4);background:rgba(255,214,10,0.04);}
+.lb-item:nth-child(2){border-color:rgba(192,192,192,0.3);}
+.lb-item:nth-child(3){border-color:rgba(205,127,50,0.3);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.lb-rank{
+  font-size:13px;font-weight:800;min-width:24px;text-align:center;
+}
+.lb-rank.r1{color:var(--gold);}
+.lb-rank.r2{color:#c0c0c0;}
+.lb-rank.r3{color:#cd7f32;}
+.lb-rank.rn{color:var(--muted);}
+
+.lb-avatar{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;overflow:hidden;
+}
+.lb-avatar img{width:100%;height:100%;object-fit:cover;}
+
+.lb-info{flex:1;min-width:0;}
+.lb-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lb-sub{font-size:10px;color:var(--muted);}
+
+.lb-diamonds{color:var(--gold);font-size:13px;font-weight:800;display:flex;align-items:center;gap:3px;}
+
+/* Live events */
+.live-events{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;
+}
+.events-list{
+  height:220px;overflow-y:auto;padding:10px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.events-list::-webkit-scrollbar{width:4px;}
+.events-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.ev{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:11px;padding:4px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  animation:fadeUp .25s ease;
+}
+.ev-time{color:var(--muted);font-family:monospace;flex-shrink:0;padding-top:1px;}
+.ev-tag{
+  padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0;
+}
+.ev-tag.gift{background:rgba(255,45,120,0.2);color:var(--pink);}
+.ev-tag.like{background:rgba(255,93,115,0.15);color:#ff5d73;}
+.ev-tag.chat{background:rgba(155,93,229,0.15);color:var(--purple);}
+.ev-tag.sys{background:rgba(0,245,212,0.12);color:var(--cyan);}
+.ev-msg{color:var(--text);flex:1;line-height:1.4;}
+
+/* ── GIFT POPUP OVERLAY ─── */
+#gift-popup{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  display:flex;flex-direction:column;gap:10px;
+  pointer-events:none;
+}
+.popup-gift{
+  background:linear-gradient(135deg,rgba(30,10,40,0.95),rgba(20,10,30,0.95));
+  border:1px solid var(--purple);
+  border-radius:16px;padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  min-width:260px;max-width:340px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.6),0 0 0 1px rgba(155,93,229,0.3);
+  animation:popupIn .4s cubic-bezier(.34,1.56,.64,1);
+}
+.popup-gift.big{border-color:var(--pink);box-shadow:0 8px 32px rgba(255,45,120,0.3),0 0 0 1px rgba(255,45,120,0.4);}
+.popup-gift.mega{border-color:var(--gold);box-shadow:0 8px 32px rgba(255,214,10,0.3),0 0 40px rgba(255,214,10,0.15);}
+
+@keyframes popupIn{
+  from{opacity:0;transform:translateX(60px) scale(0.8);}
+  to{opacity:1;transform:translateX(0) scale(1);}
+}
+@keyframes popupOut{
+  to{opacity:0;transform:translateX(60px) scale(0.8);}
+}
+
+.popup-emoji{font-size:36px;line-height:1;}
+.popup-info{}
+.popup-name{font-size:13px;font-weight:800;color:var(--text);}
+.popup-detail{font-size:12px;color:var(--muted);margin-top:2px;}
+.popup-diamonds{font-size:18px;font-weight:800;color:var(--gold);margin-top:4px;display:flex;align-items:center;gap:4px;}
+
+/* Floating hearts/stars */
+.float-container{position:fixed;inset:0;pointer-events:none;z-index:998;}
+.float-item{
+  position:absolute;bottom:0;
+  font-size:24px;
+  animation:floatUp 3s ease-out forwards;
+}
+@keyframes floatUp{
+  0%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+  70%{opacity:.8;}
+  100%{opacity:0;transform:translateY(-80vh) scale(0.4) rotate(360deg);}
+}
+
+/* ── RESPONSIVE ─────────── */
+@media(max-width:900px){
+  .main-grid{grid-template-columns:1fr;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:560px){
+  .stats-bar{grid-template-columns:1fr 1fr;}
+  .connect-form{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ══ HEADER ══════════════════════════════════════════ -->
+<div class="header">
+  <div class="logo">🎁 TikTok Gift Panel</div>
+
+  <div class="connect-form">
+    <input id="usernameInput" type="text" placeholder="@tiktok_username (must be LIVE)" />
+    <button class="btn btn-connect" id="btnConnect" onclick="connect()">🔗 Connect</button>
+    <button class="btn btn-disconnect" id="btnDisconnect" onclick="disconnect()" style="display:none;">✕ Disconnect</button>
+  </div>
+
+  <div class="status-badge">
+    <div class="dot offline" id="statusDot"></div>
+    <span id="statusText">Offline</span>
+  </div>
+
+  <div class="viewers-badge" id="viewersBadge" style="display:none;">
+    👁 <span id="viewerCount">0</span> viewers
+  </div>
+</div>
+
+<!-- ══ STATS BAR ════════════════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stat-card pink">
+    <div class="stat-icon">🎁</div>
+    <div class="stat-info">
+      <div class="stat-val" id="statGifts">0</div>
+      <div class="stat-label">Total Gifts</div>
+    </div>
+  </div>
+  <div class="stat-card gold">
+    <div class="stat-icon">💎</div>
+    <div class="stat-info">
+      <div class="stat-val" id="statDiamonds">0</div>
+      <div class="stat-label">Total Diamonds</div>
+    </div>
+  </div>
+  <div class="stat-card purple">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <div class="stat-val" id="statGifters">0</div>
+      <div class="stat-label">Unique Gifters</div>
+    </div>
+  </div>
+  <div class="stat-card cyan">
+    <div class="stat-icon">🏆</div>
+    <div class="stat-info">
+      <div class="stat-val" id="statTopGift">—</div>
+      <div class="stat-label">Top Gift</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MAIN GRID ════════════════════════════════════════ -->
+<div class="main-grid">
+
+  <!-- Gift feed -->
+  <div class="feed-panel">
+    <div class="panel-head">
+      <h2>🎁 Live Gift Feed
+        <span class="badge-count" id="feedCount">0</span>
+      </h2>
+      <button class="btn-clear" onclick="clearFeed()">🗑 Clear</button>
+    </div>
+    <div class="gift-feed" id="giftFeed">
+      <div class="empty-state" id="emptyState">
+        <div class="big-icon">🎁</div>
+        <p>Chưa có quà nào.<br>Nhập @username và nhấn Connect<br>khi người đó đang LIVE.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column -->
+  <div class="right-col">
+
+    <!-- Leaderboard -->
+    <div class="lb-panel">
+      <div class="panel-head">
+        <h2>🏆 Top Gifters</h2>
+      </div>
+      <div class="lb-list" id="leaderboard">
+        <div style="color:var(--muted);font-size:12px;text-align:center;padding:30px 0;">
+          Chưa có dữ liệu
+        </div>
+      </div>
+    </div>
+
+    <!-- Live events -->
+    <div class="live-events">
+      <div class="panel-head">
+        <h2>⚡ Live Events</h2>
+      </div>
+      <div class="events-list" id="eventsList">
+        <div class="ev">
+          <span class="ev-time">--:--:--</span>
+          <span class="ev-tag sys">SYS</span>
+          <span class="ev-msg">Panel ready. Connect to a TikTok LIVE to start.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div><!-- /container -->
+
+<!-- Gift popup notifications -->
+<div id="gift-popup"></div>
+<!-- Floating animation container -->
+<div class="float-container" id="floatContainer"></div>
+
+<script>
+// ─── Config ──────────────────────────────────────────────
+// Auto-detect server URL (same origin in production, or set manually)
+const SERVER = window.location.hostname === 'localhost'
+  ? `http://localhost:${window.location.port || 3000}`
+  : window.location.origin;
+
+const WS_URL = SERVER.replace(/^http/, 'ws');
+
+// ─── State ───────────────────────────────────────────────
+let ws = null;
+let wsReconnectTimer = null;
+let giftCount = 0;
+const gifterSet = new Set();
+let topGiftDiamonds = 0;
+let topGiftName = '—';
+
+// ─── Gift emoji map ──────────────────────────────────────
+const GIFT_EMOJI = {
+  default: '🎁',
+  rose: '🌹',
+  heart: '💕',
+  star: '⭐',
+  crown: '👑',
+  diamond: '💎',
+  fire: '🔥',
+  rainbow: '🌈',
+  rocket: '🚀',
+  lion: '🦁',
+  universe: '🌌',
+  piano: '🎹',
+};
+function getGiftEmoji(name='') {
+  const n = name.toLowerCase();
+  if(n.includes('rose')||n.includes('flower')) return '🌹';
+  if(n.includes('heart')||n.includes('love')) return '💕';
+  if(n.includes('star')) return '⭐';
+  if(n.includes('crown')||n.includes('king')) return '👑';
+  if(n.includes('diamond')) return '💎';
+  if(n.includes('fire')) return '🔥';
+  if(n.includes('rainbow')) return '🌈';
+  if(n.includes('rocket')) return '🚀';
+  if(n.includes('lion')) return '🦁';
+  if(n.includes('universe')||n.includes('galaxy')) return '🌌';
+  if(n.includes('piano')||n.includes('music')) return '🎹';
+  return '🎁';
+}
+
+// ─── WebSocket ───────────────────────────────────────────
+function connectWS() {
+  if (ws && ws.readyState === WebSocket.OPEN) return;
+
+  try {
+    ws = new WebSocket(WS_URL);
+  } catch(e) {
+    console.warn('WS connect error', e);
+    scheduleReconnect();
+    return;
+  }
+
+  ws.onopen = () => {
+    console.log('WS connected');
+    clearTimeout(wsReconnectTimer);
+  };
+
+  ws.onmessage = (ev) => {
+    try { handleWsMessage(JSON.parse(ev.data)); }
+    catch(e) { console.error('WS parse error', e); }
+  };
+
+  ws.onclose = () => {
+    scheduleReconnect();
+  };
+
+  ws.onerror = (e) => {
+    console.warn('WS error', e);
+  };
+}
+
+function scheduleReconnect() {
+  clearTimeout(wsReconnectTimer);
+  wsReconnectTimer = setTimeout(() => connectWS(), 3000);
+}
+
+// ─── Handle incoming messages ────────────────────────────
+function handleWsMessage(msg) {
+  switch(msg.type) {
+    case 'init':
+      if(msg.connected) {
+        setConnected(true, msg.username);
+        // Load existing gifts
+        if(msg.recentGifts && msg.recentGifts.length) {
+          msg.recentGifts.slice().reverse().forEach(g => addGiftCard(g, false));
+        }
+      }
+      if(msg.stats) updateStats(msg.stats);
+      if(msg.leaderboard) updateLeaderboard(msg.leaderboard);
+      break;
+
+    case 'connected':
+      setConnected(true, msg.username);
+      addEvent('sys', `Connected to @${msg.username}`);
+      break;
+
+    case 'disconnected':
+      setConnected(false);
+      addEvent('sys', 'Disconnected from TikTok LIVE');
+      break;
+
+    case 'gift':
+      addGiftCard(msg.gift, true);
+      if(msg.stats) updateStats(msg.stats);
+      if(msg.leaderboard) updateLeaderboard(msg.leaderboard);
+      addEvent('gift', `🎁 ${msg.gift.nickname} → ${msg.gift.giftName} x${msg.gift.repeatCount} (💎${msg.gift.totalDiamonds})`);
+      // Popup + floats
+      showGiftPopup(msg.gift);
+      if(msg.gift.totalDiamonds >= 50) spawnFloats(getGiftEmoji(msg.gift.giftName), 8);
+      else if(msg.gift.totalDiamonds >= 10) spawnFloats('💎', 3);
+      break;
+
+    case 'like':
+      updateEvent(`❤️ ${msg.nickname} liked (total: ${msg.totalLikeCount?.toLocaleString?.() || '?'})`);
+      break;
+
+    case 'chat':
+      addEvent('chat', `${msg.nickname}: ${msg.comment}`);
+      break;
+
+    case 'viewers':
+      document.getElementById('viewerCount').textContent = (msg.count||0).toLocaleString();
+      document.getElementById('viewersBadge').style.display = 'flex';
+      break;
+
+    case 'error':
+      addEvent('sys', `❌ ${msg.message}`);
+      break;
+  }
+}
+
+// ─── Connect / Disconnect ────────────────────────────────
+async function connect() {
+  const username = document.getElementById('usernameInput').value.trim().replace('@','');
+  if (!username) {
+    alert('Nhập @username TikTok đang LIVE vào ô trên!');
+    return;
+  }
+
+  const btn = document.getElementById('btnConnect');
+  btn.textContent = '⏳ Connecting...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(`${SERVER}/api/connect`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ username }),
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    // WS will send 'connected' event
+  } catch(err) {
+    alert(`❌ ${err.message}\nMake sure @${username} is currently LIVE.`);
+  } finally {
+    btn.textContent = '🔗 Connect';
+    btn.disabled = false;
+  }
+}
+
+async function disconnect() {
+  try {
+    await fetch(`${SERVER}/api/disconnect`, { method: 'POST' });
+  } catch(_) {}
+  setConnected(false);
+}
+
+function setConnected(yes, username='') {
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusText');
+  const btnC = document.getElementById('btnConnect');
+  const btnD = document.getElementById('btnDisconnect');
+
+  if (yes) {
+    dot.className = 'dot online';
+    txt.textContent = `@${username}`;
+    btnC.style.display = 'none';
+    btnD.style.display = 'flex';
+  } else {
+    dot.className = 'dot offline';
+    txt.textContent = 'Offline';
+    btnC.style.display = 'flex';
+    btnD.style.display = 'none';
+    document.getElementById('viewersBadge').style.display = 'none';
+  }
+}
+
+// ─── Gift Card ───────────────────────────────────────────
+function addGiftCard(gift, animate=true) {
+  const feed = document.getElementById('giftFeed');
+  const empty = document.getElementById('emptyState');
+  if(empty) empty.remove();
+
+  giftCount++;
+  gifterSet.add(gift.uniqueId);
+  document.getElementById('feedCount').textContent = giftCount;
+  document.getElementById('statGifters').textContent = gifterSet.size;
+
+  if(gift.totalDiamonds > topGiftDiamonds) {
+    topGiftDiamonds = gift.totalDiamonds;
+    topGiftName = gift.giftName;
+    document.getElementById('statTopGift').textContent = gift.giftName;
+  }
+
+  const emoji = getGiftEmoji(gift.giftName);
+  const big = gift.totalDiamonds >= 100;
+  const streak = gift.repeatCount > 1;
+
+  const card = document.createElement('div');
+  card.className = `gift-card${big?' big':''}${streak?' streak':''}`;
+  card.style.setProperty('--accent', big ? 'var(--pink)' : streak ? 'var(--gold)' : 'var(--purple)');
+  if(!animate) card.style.animation='none';
+
+  const av = gift.avatar
+    ? `<img src="${gift.avatar}" onerror="this.style.display='none';this.parentElement.textContent='${gift.nickname[0].toUpperCase()}'" />`
+    : gift.nickname[0].toUpperCase();
+
+  card.innerHTML = `
+    <div class="avatar" title="${gift.uniqueId}">${av}</div>
+    <div class="gift-info">
+      <div class="gift-sender">${escHtml(gift.nickname)}</div>
+      <div class="gift-detail">sent <strong>${escHtml(gift.giftName)}</strong></div>
+    </div>
+    <div class="gift-emoji">${emoji}</div>
+    <div class="gift-value">
+      <div class="gift-diamonds">💎 ${gift.totalDiamonds.toLocaleString()}</div>
+      ${gift.repeatCount>1?`<div class="gift-repeat">×${gift.repeatCount}</div>`:''}
+    </div>
+  `;
+
+  feed.prepend(card);
+  // Keep max 80 cards
+  while(feed.children.length > 80) feed.removeChild(feed.lastChild);
+}
+
+function clearFeed() {
+  document.getElementById('giftFeed').innerHTML = `
+    <div class="empty-state" id="emptyState">
+      <div class="big-icon">🎁</div>
+      <p>Feed cleared.</p>
+    </div>`;
+  document.getElementById('feedCount').textContent = '0';
+  giftCount = 0;
+}
+
+// ─── Stats ───────────────────────────────────────────────
+function updateStats(stats) {
+  document.getElementById('statGifts').textContent = (stats.totalGifts||0).toLocaleString();
+  document.getElementById('statDiamonds').textContent = (stats.totalDiamonds||0).toLocaleString();
+}
+
+// ─── Leaderboard ─────────────────────────────────────────
+function updateLeaderboard(lb) {
+  const el = document.getElementById('leaderboard');
+  if(!lb||!lb.length) return;
+  el.innerHTML = lb.map((g, i) => {
+    const rank = i+1;
+    const rcls = rank===1?'r1':rank===2?'r2':rank===3?'r3':'rn';
+    const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'';
+    const av = g.avatar
+      ? `<img src="${g.avatar}" onerror="this.style.display='none';this.parentElement.textContent='${g.nickname[0].toUpperCase()}'" />`
+      : g.nickname[0].toUpperCase();
+    return `
+      <div class="lb-item">
+        <div class="lb-rank ${rcls}">${medal||rank}</div>
+        <div class="lb-avatar">${av}</div>
+        <div class="lb-info">
+          <div class="lb-name">${escHtml(g.nickname)}</div>
+          <div class="lb-sub">${g.gifts} gift${g.gifts!==1?'s':''}</div>
+        </div>
+        <div class="lb-diamonds">💎 ${g.diamonds.toLocaleString()}</div>
+      </div>`;
+  }).join('');
+}
+
+// ─── Events log ──────────────────────────────────────────
+function addEvent(type, msg) {
+  const list = document.getElementById('eventsList');
+  const time = new Date().toTimeString().slice(0,8);
+  const tag = type==='gift'?'gift':type==='chat'?'chat':'sys';
+  const div = document.createElement('div');
+  div.className = 'ev';
+  div.innerHTML = `<span class="ev-time">${time}</span><span class="ev-tag ${tag}">${type.toUpperCase()}</span><span class="ev-msg">${escHtml(msg)}</span>`;
+  list.prepend(div);
+  while(list.children.length > 100) list.removeChild(list.lastChild);
+}
+function updateEvent(msg){ addEvent('like', msg); }
+
+// ─── Gift popup notification ──────────────────────────────
+let popupQueue = [];
+let showingPopup = false;
+
+function showGiftPopup(gift) {
+  popupQueue.push(gift);
+  if(!showingPopup) processPopupQueue();
+}
+
+function processPopupQueue() {
+  if(!popupQueue.length) { showingPopup=false; return; }
+  showingPopup = true;
+  const gift = popupQueue.shift();
+  const container = document.getElementById('gift-popup');
+  const emoji = getGiftEmoji(gift.giftName);
+  const big = gift.totalDiamonds >= 100;
+  const mega = gift.totalDiamonds >= 500;
+
+  const div = document.createElement('div');
+  div.className = `popup-gift${mega?' mega':big?' big':''}`;
+  div.innerHTML = `
+    <div class="popup-emoji">${emoji}</div>
+    <div class="popup-info">
+      <div class="popup-name">${escHtml(gift.nickname)}</div>
+      <div class="popup-detail">${escHtml(gift.giftName)}${gift.repeatCount>1?' ×'+gift.repeatCount:''}</div>
+      <div class="popup-diamonds">💎 ${gift.totalDiamonds.toLocaleString()}</div>
+    </div>`;
+  container.prepend(div);
+
+  const duration = mega ? 4000 : big ? 3000 : 2200;
+  setTimeout(() => {
+    div.style.animation = 'popupOut .35s ease forwards';
+    setTimeout(() => {
+      div.remove();
+      processPopupQueue();
+    }, 350);
+  }, duration);
+
+  // Limit 4 popups at once
+  while(container.children.length > 4) container.removeChild(container.lastChild);
+}
+
+// ─── Floating animations ──────────────────────────────────
+function spawnFloats(emoji, count=5) {
+  const container = document.getElementById('floatContainer');
+  for(let i=0; i<count; i++) {
+    setTimeout(()=>{
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = emoji;
+      el.style.left = (Math.random()*90+5)+'%';
+      el.style.fontSize = (20+Math.random()*20)+'px';
+      el.style.animationDuration = (2+Math.random()*2)+'s';
+      container.appendChild(el);
+      setTimeout(()=>el.remove(), 4000);
+    }, i*120);
+  }
+}
+
+// ─── Utils ───────────────────────────────────────────────
+function escHtml(str) {
+  return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── Enter key to connect ─────────────────────────────────
+document.getElementById('usernameInput').addEventListener('keydown', e => {
+  if(e.key==='Enter') connect();
+});
+
+// ─── Init ─────────────────────────────────────────────────
+connectWS();
+</script>
+</body>
+</html>
